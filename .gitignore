@@ -2,6 +2,3 @@ node_modules/
 .env
 .env.*
 !.env.example
-server.js
-package.json
-package-lock.json

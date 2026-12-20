@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <title>My Guestbook</title>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Guestbook</h1>
+
+    <p class="subtitle">
+        Leave a message and share your thoughts!
+    </p>
+
+    <!-- AUTHENTICATION SECTION -->
+
+    <div class="card" id="authSection">
+
+        <h2>Welcome!</h2>
+
+        <div class="tabs">
+            <button type="button" id="loginTab" class="active">
+                Login
+            </button>
+
+            <button type="button" id="registerTab" class="secondary">
+                Register
+            </button>
+        </div>
+
+        <p id="authStatus" class="status"></p>
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm">
+
+            <label for="loginUsername">Username</label>
+
+            <input
+                type="text"
+                id="loginUsername"
+                required
+                maxlength="50"
+                placeholder="Enter your username"
+            >
+
+            <label for="loginPassword">Password</label>
+
+            <div class="password-field">
+                <input
+                    type="password"
+                    id="loginPassword"
+                    required
+                    placeholder="Enter your password"
+                >
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    data-password-target="loginPassword"
+                    aria-label="Show password"
+                    title="Show password"
+                >Show</button>
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <!-- REGISTER FORM -->
+
+        <form id="registerForm" hidden>
+
+            <label for="registerEmail">Email Address</label>
+
+            <input
+                type="email"
+                id="registerEmail"
+                required
+                placeholder="Enter your email address"
+            >
+
+            <label for="registerUsername">Choose a username</label>
+
+            <input
+                type="text"
+                id="registerUsername"
+                required
+                maxlength="50"
+                placeholder="Choose a username"
+            >
+
+            <label for="registerPassword">Create a password</label>
+
+            <div class="password-field">
+                <input
+                    type="password"
+                    id="registerPassword"
+                    required
+                    minlength="8"
+                    placeholder="At least 8 characters"
+                >
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    data-password-target="registerPassword"
+                    aria-label="Show password"
+                    title="Show password"
+                >Show</button>
+            </div>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <!-- EMAIL VERIFICATION FORM -->
+
+        <form id="verifyForm" hidden>
+
+            <h3>Verify your email address</h3>
+
+            <p>
+                Enter the six-digit verification code sent to your email.
+                The code expires after 15 minutes.
+            </p>
+
+            <label for="verifyEmail">Email Address</label>
+
+            <input
+                type="email"
+                id="verifyEmail"
+                required
+                placeholder="Your registered email"
+            >
+
+            <label for="verificationCode">Six-digit verification code</label>
+
+            <input
+                type="text"
+                id="verificationCode"
+                required
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                placeholder="Enter your six-digit code"
+            >
+
+            <button type="submit">Verify Email</button>
+
+            <button type="button" id="resendCodeButton" class="secondary">
+                Resend verification code
+            </button>
+
+            <button type="button" id="backToLoginFromVerify" class="secondary">
+                Back to Login
+            </button>
+
+        </form>
+
+        <!-- FORGOT PASSWORD FORM -->
+
+        <form id="forgotPasswordForm" hidden>
+
+            <h3>Forgot your password?</h3>
+
+            <p>
+                Enter your email address to receive a password reset code.
+            </p>
+
+            <label for="forgotEmail">Email Address</label>
+
+            <input
+                type="email"
+                id="forgotEmail"
+                required
+                placeholder="Enter your registered email"
+            >
+
+            <button type="submit">Send Reset Code</button>
+
+            <button type="button" id="backToLoginFromForgot" class="secondary">
+                Back to Login
+            </button>
+
+        </form>
+
+        <!-- RESET PASSWORD FORM -->
+
+        <form id="resetPasswordForm" hidden>
+
+            <h3>Reset your password</h3>
+
+            <label for="resetEmail">Email Address</label>
+
+            <input
+                type="email"
+                id="resetEmail"
+                required
+                placeholder="Your registered email"
+            >
+
+            <label for="resetCode">Six-digit reset code</label>
+
+            <input
+                type="text"
+                id="resetCode"
+                required
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                placeholder="Enter your reset code"
+            >
+
+            <label for="newPassword">New Password</label>
+
+            <div class="password-field">
+                <input
+                    type="password"
+                    id="newPassword"
+                    required
+                    minlength="8"
+                    placeholder="At least 8 characters"
+                >
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    data-password-target="newPassword"
+                    aria-label="Show password"
+                    title="Show password"
+                >Show</button>
+            </div>
+
+            <button type="submit">Reset Password</button>
+
+            <button type="button" id="backToLoginFromReset" class="secondary">
+                Back to Login
+            </button>
+
+        </form>
+
+        <!-- LOGIN HELP -->
+
+        <div id="loginHelp">
+
+            <p>
+                <button type="button" id="forgotPasswordButton" class="secondary">
+                    Forgot Password?
+                </button>
+            </p>
+
+            <p>
+                <button type="button" id="showVerifyButton" class="secondary">
+                    Verify or resend email code
+                </button>
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- LOGGED-IN USER SECTION -->
+
+    <div class="card" id="userSection" hidden>
+
+        <h2>Welcome, <span id="currentUsername"></span>!</h2>
+
+        <p>You are logged in.</p>
+
+        <button type="button" id="logoutButton">
+            Logout
+        </button>
+
+    </div>
+
+    <!-- GUESTBOOK FORM -->
+
+    <div class="card" id="guestbookFormSection" hidden>
+
+        <h2>Sign the Guestbook</h2>
+
+        <p>Leave a message for everyone to see.</p>
+
+        <form id="entryForm">
+
+            <textarea
+                id="entryMessage"
+                maxlength="200"
+                required
+                placeholder="Write your message here..."
+            ></textarea>
+
+            <div class="character-count">
+                <span id="charCount">0</span>/200 characters
+            </div>
+
+            <button type="submit">Sign Guestbook</button>
+
+        </form>
+
+        <p id="entryStatus" class="status"></p>
+
+    </div>
+
+    <!-- LOGGED-OUT MESSAGE -->
+
+    <div class="card" id="loginPrompt">
+
+        <h2>Join the conversation!</h2>
+
+        <p>
+            Please log in or create an account to sign the guestbook.
+        </p>
+
+    </div>
+
+    <!-- GUESTBOOK ENTRIES -->
+
+    <div class="card">
+
+        <h2>Guestbook Messages</h2>
+
+        <div id="entriesContainer">
+            <p class="empty">Loading messages...</p>
+        </div>
+
+        <p id="entriesStatus" class="status"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+// --------------------------------------------------
+// 1. GET HTML ELEMENTS
+// --------------------------------------------------
+
+const authSection = document.getElementById('authSection');
+const userSection = document.getElementById('userSection');
+const guestbookFormSection =
+    document.getElementById('guestbookFormSection');
+const loginPrompt = document.getElementById('loginPrompt');
+
+const authStatus = document.getElementById('authStatus');
+const entryStatus = document.getElementById('entryStatus');
+const entriesStatus = document.getElementById('entriesStatus');
+const entriesContainer = document.getElementById('entriesContainer');
+
+// --------------------------------------------------
+// 2. DISPLAY STATUS MESSAGES
+// --------------------------------------------------
+
+function showMessage(element, message, type) {
+    element.textContent = message;
+    element.className = 'status ' + type;
+}
+
+function clearAuthMessage() {
+    authStatus.textContent = '';
+    authStatus.className = 'status';
+}
+
+// --------------------------------------------------
+// 3. SWITCH AUTHENTICATION FORMS
+// --------------------------------------------------
+
+const authForms = [
+    'loginForm',
+    'registerForm',
+    'verifyForm',
+    'forgotPasswordForm',
+    'resetPasswordForm'
+];
+
+function showAuthForm(formName) {
+    authForms.forEach(id => {
+        document.getElementById(id).hidden = id !== formName;
+    });
+
+    document.getElementById('loginTab').className =
+        formName === 'loginForm' ? 'active' : 'secondary';
+
+    document.getElementById('registerTab').className =
+        formName === 'registerForm' ? 'active' : 'secondary';
+
+    document.getElementById('loginHelp').hidden =
+        formName !== 'loginForm';
+
+    clearAuthMessage();
+}
+
+document.getElementById('loginTab').addEventListener('click', () => {
+    showAuthForm('loginForm');
+});
+
+document.getElementById('registerTab').addEventListener('click', () => {
+    showAuthForm('registerForm');
+});
+
+document.getElementById('forgotPasswordButton').addEventListener('click', () => {
+    showAuthForm('forgotPasswordForm');
+});
+
+document.getElementById('showVerifyButton').addEventListener('click', () => {
+    showAuthForm('verifyForm');
+});
+
+document.getElementById('backToLoginFromVerify').addEventListener('click', () => {
+    showAuthForm('loginForm');
+});
+
+document.getElementById('backToLoginFromForgot').addEventListener('click', () => {
+    showAuthForm('loginForm');
+});
+
+document.getElementById('backToLoginFromReset').addEventListener('click', () => {
+    showAuthForm('loginForm');
+});
+
+// --------------------------------------------------
+// 4. PASSWORD VISIBILITY BUTTONS
+// --------------------------------------------------
+
+document.querySelectorAll('.password-toggle').forEach(button => {
+    button.addEventListener('click', function() {
+        const passwordInput = document.getElementById(
+            this.dataset.passwordTarget
+        );
+
+        const showPassword = passwordInput.type === 'password';
+
+        passwordInput.type = showPassword ? 'text' : 'password';
+        this.textContent = showPassword ? 'Hide' : 'Show';
+
+        this.setAttribute(
+            'aria-label',
+            showPassword ? 'Hide password' : 'Show password'
+        );
+    });
+});
+
+// --------------------------------------------------
+// 5. RESTORE SAVED LOGIN
+// --------------------------------------------------
+
+let currentUser = null;
+
+try {
+    currentUser = JSON.parse(
+        localStorage.getItem('guestbookUser')
+    );
+} catch {
+    localStorage.removeItem('guestbookUser');
+}
+
+if (
+    !currentUser ||
+    typeof currentUser.userId !== 'string' ||
+    typeof currentUser.username !== 'string' ||
+    typeof currentUser.token !== 'string'
+) {
+    currentUser = null;
+    localStorage.removeItem('guestbookUser');
+}
+
+// --------------------------------------------------
+// 6. UPDATE PAGE AFTER LOGIN OR LOGOUT
+// --------------------------------------------------
+
+function updateUI() {
+    if (currentUser) {
+        authSection.hidden = true;
+        userSection.hidden = false;
+        guestbookFormSection.hidden = false;
+        loginPrompt.hidden = true;
+
+        document.getElementById('currentUsername').textContent =
+            currentUser.username;
+    } else {
+        authSection.hidden = false;
+        userSection.hidden = true;
+        guestbookFormSection.hidden = true;
+        loginPrompt.hidden = false;
+    }
+}
+
+// --------------------------------------------------
+// 7. SHOW ETHEREAL TEST EMAIL PREVIEW
+// --------------------------------------------------
+
+// This link only opens the Ethereal test inbox preview.
+// The verification itself uses the six-digit code.
+
+function showEmailPreview(previewUrl) {
+    if (!previewUrl) return;
+
+    const link = document.createElement('a');
+
+    link.href = previewUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Open test email preview to see your code';
+
+    authStatus.appendChild(document.createElement('br'));
+    authStatus.appendChild(link);
+}
+
+// --------------------------------------------------
+// 8. REGISTER NEW USER
+// --------------------------------------------------
+
+document.getElementById('registerForm')
+    .addEventListener('submit', async function(event) {
+
+        event.preventDefault();
+
+        const username =
+            document.getElementById('registerUsername').value.trim();
+
+        const email =
+            document.getElementById('registerEmail').value.trim();
+
+        const password =
+            document.getElementById('registerPassword').value;
+
+        try {
+            const response = await fetch('/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    username,
+                    email,
+                    password
+                })
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok && response.status !== 503) {
+                throw new Error(data.error || data.message || 'Registration failed.');
+            }
+
+            document.getElementById('verifyEmail').value = email;
+            document.getElementById('verificationCode').value = '';
+
+            showAuthForm('verifyForm');
+
+            showMessage(
+                authStatus,
+                data.message || 'Please check your email for your verification code.',
+                response.ok ? 'success' : 'error'
+            );
+
+            showEmailPreview(data.previewUrl);
+
+        } catch (error) {
+            console.error('Registration error:', error);
+
+            showMessage(
+                authStatus,
+                error.message || 'Registration failed. Please try again.',
+                'error'
+            );
+        }
+    });
+
+// --------------------------------------------------
+// 9. VERIFY EMAIL
+// --------------------------------------------------
+
+document.getElementById('verifyForm')
+    .addEventListener('submit', async function(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById('verifyEmail').value.trim();
+
+        const code =
+            document.getElementById('verificationCode').value.trim();
+
+        try {
+            const response = await fetch('/api/verify-email', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ email, code })
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Email verification failed.');
+            }
+
+            document.getElementById('loginUsername').value = '';
+
+            showAuthForm('loginForm');
+
+            showMessage(
+                authStatus,
+                data.message || 'Your email has been verified. You can now log in.',
+                'success'
+            );
+
+        } catch (error) {
+            console.error('Verification error:', error);
+
+            showMessage(
+                authStatus,
+                error.message || 'Could not verify your email.',
+                'error'
+            );
+        }
+    });
+
+// --------------------------------------------------
+// 10. RESEND VERIFICATION CODE
+// --------------------------------------------------
+
+document.getElementById('resendCodeButton')
+    .addEventListener('click', async function() {
+
+        const email =
+            document.getElementById('verifyEmail').value.trim();
+
+        if (!email) {
+            showMessage(
+                authStatus,
+                'Please enter your email address first.',
+                'error'
+            );
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/resend-verification', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ email })
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Could not resend the code.');
+            }
+
+            showMessage(
+                authStatus,
+                data.message,
+                'success'
+            );
+
+            showEmailPreview(data.previewUrl);
+
+        } catch (error) {
+            showMessage(
+                authStatus,
+                error.message || 'Could not resend the code.',
+                'error'
+            );
+        }
+    });
+
+// --------------------------------------------------
+// 11. LOGIN
+// --------------------------------------------------
+
+document.getElementById('loginForm')
+    .addEventListener('submit', async function(event) {
+
+        event.preventDefault();
+
+        const username =
+            document.getElementById('loginUsername').value.trim();
+
+        const password =
+            document.getElementById('loginPassword').value;
+
+        try {
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                if (data.code === 'EMAIL_NOT_VERIFIED') {
+                    document.getElementById('verifyEmail').value =
+                        data.email || '';
+
+                    document.getElementById('verificationCode').value = '';
+
+                    showAuthForm('verifyForm');
+
+                    showMessage(
+                        authStatus,
+                        data.error,
+                        'error'
+                    );
+
+                    return;
+                }
+
+                throw new Error(data.error || 'Login failed.');
+            }
+
+            if (!data.userId || !data.username || !data.token) {
+                throw new Error('The server returned incomplete login details.');
+            }
+
+            currentUser = {
+                userId: data.userId,
+                username: data.username,
+                token: data.token
+            };
+
+            localStorage.setItem(
+                'guestbookUser',
+                JSON.stringify(currentUser)
+            );
+
+            updateUI();
+
+            document.getElementById('loginForm').reset();
+
+            showMessage(
+                entryStatus,
+                'You are now logged in!',
+                'success'
+            );
+
+        } catch (error) {
+            console.error('Login error:', error);
+
+            showMessage(
+                authStatus,
+                error.message || 'Login failed. Please try again.',
+                'error'
+            );
+        }
+    });
+
+// --------------------------------------------------
+// 12. FORGOT PASSWORD
+// --------------------------------------------------
+
+document.getElementById('forgotPasswordForm')
+    .addEventListener('submit', async function(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById('forgotEmail').value.trim();
+
+        try {
+            const response = await fetch('/api/forgot-password', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ email })
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Could not send reset code.');
+            }
+
+            document.getElementById('resetEmail').value = email;
+            document.getElementById('resetCode').value = '';
+
+            showAuthForm('resetPasswordForm');
+
+            showMessage(
+                authStatus,
+                data.message,
+                'success'
+            );
+
+            showEmailPreview(data.previewUrl);
+
+        } catch (error) {
+            showMessage(
+                authStatus,
+                error.message || 'Could not send reset code.',
+                'error'
+            );
+        }
+    });
+
+// --------------------------------------------------
+// 13. RESET PASSWORD
+// --------------------------------------------------
+
+document.getElementById('resetPasswordForm')
+    .addEventListener('submit', async function(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById('resetEmail').value.trim();
+
+        const resetToken =
+            document.getElementById('resetCode').value.trim();
+
+        const newPassword =
+            document.getElementById('newPassword').value;
+
+        try {
+            const response = await fetch('/api/reset-password', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    email,
+                    resetToken,
+                    newPassword
+                })
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Password reset failed.');
+            }
+
+            document.getElementById('resetPasswordForm').reset();
+
+            showAuthForm('loginForm');
+
+            showMessage(
+                authStatus,
+                data.message,
+                'success'
+            );
+
+        } catch (error) {
+            showMessage(
+                authStatus,
+                error.message || 'Could not reset your password.',
+                'error'
+            );
+        }
+    });
+
+// --------------------------------------------------
+// 14. LOGOUT
+// --------------------------------------------------
+
+function logout() {
+    localStorage.removeItem('guestbookUser');
+
+    currentUser = null;
+
+    document.getElementById('loginForm').reset();
+    document.getElementById('entryForm').reset();
+
+    document.getElementById('charCount').textContent = '0';
+
+    updateUI();
+    showAuthForm('loginForm');
+}
+
+document.getElementById('logoutButton').addEventListener('click', logout);
+
+// --------------------------------------------------
+// 15. CHARACTER COUNTER
+// --------------------------------------------------
+
+document.getElementById('entryMessage')
+    .addEventListener('input', function() {
+
+        document.getElementById('charCount').textContent =
+            this.value.length;
+    });
+
+// --------------------------------------------------
+// 16. SUBMIT GUESTBOOK MESSAGE
+// --------------------------------------------------
+
+document.getElementById('entryForm')
+    .addEventListener('submit', async function(event) {
+
+        event.preventDefault();
+
+        if (!currentUser) return;
+
+        const message =
+            document.getElementById('entryMessage').value.trim();
+
+        if (!message || message.length > 200) {
+            showMessage(
+                entryStatus,
+                'Please enter a message of 1–200 characters.',
+                'error'
+            );
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/entries', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'Authorization': 'Bearer ' + currentUser.token
+                },
+                body: JSON.stringify({ message })
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                if (response.status === 401) {
+                    logout();
+                }
+
+                throw new Error(data.error || 'Could not save message.');
+            }
+
+            document.getElementById('entryForm').reset();
+            document.getElementById('charCount').textContent = '0';
+
+            showMessage(
+                entryStatus,
+                data.message || 'Your guestbook entry was saved!',
+                'success'
+            );
+
+            loadEntries();
+
+        } catch (error) {
+            showMessage(
+                entryStatus,
+                error.message || 'Could not save your message.',
+                'error'
+            );
+        }
+    });
+
+// --------------------------------------------------
+// 17. LOAD GUESTBOOK ENTRIES
+// --------------------------------------------------
+
+async function loadEntries() {
+    try {
+        const response = await fetch('/api/entries', {
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        const entries = await response.json().catch(() => null);
+
+        if (!response.ok) {
+            throw new Error(
+                (entries && entries.error) ||
+                'Unable to load guestbook messages.'
+            );
+        }
+
+        if (!Array.isArray(entries)) {
+            throw new Error('The server returned an invalid response.');
+        }
+
+        entriesContainer.replaceChildren();
+
+        if (entries.length === 0) {
+            const emptyMessage = document.createElement('p');
+
+            emptyMessage.className = 'empty';
+            emptyMessage.textContent =
+                'No messages yet. Be the first to sign!';
+
+            entriesContainer.appendChild(emptyMessage);
+            return;
+        }
+
+        entries.forEach(entry => {
+            const entryDiv = document.createElement('div');
+            entryDiv.className = 'entry';
+
+            const message = document.createElement('div');
+            message.className = 'entry-message';
+            message.textContent = entry.message;
+
+            const author = document.createElement('div');
+            author.className = 'entry-author';
+            author.textContent = 'Signed by: ' + entry.authorName;
+
+            const date = document.createElement('div');
+            date.className = 'entry-date';
+            date.textContent = new Date(
+                entry.createdAt
+            ).toLocaleString();
+
+            entryDiv.appendChild(message);
+            entryDiv.appendChild(author);
+            entryDiv.appendChild(date);
+
+            entriesContainer.appendChild(entryDiv);
+        });
+
+    } catch (error) {
+        showMessage(
+            entriesStatus,
+            error.message,
+            'error'
+        );
+    }
+}
+
+// --------------------------------------------------
+// 18. INITIAL PAGE LOAD
+// --------------------------------------------------
+
+updateUI();
+loadEntries();
+
+</script>
+
+</body>
+</html>
